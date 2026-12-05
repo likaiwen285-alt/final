@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Examen d'État - 4ème HP (RDC)</title>
+  <style>
+    :root {
+      --primary: #1a56db;
+      --primary-dark: #1e429f;
+      --bg: #f3f4f6;
+      --card: #ffffff;
+      --text: #1f2937;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+    body { background-color: var(--bg); color: var(--text); padding: 15px; }
+
+    .container { max-width: 750px; margin: 0 auto; }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      text-align: center;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    header h1 { font-size: 1.4rem; margin-bottom: 5px; }
+    header p { font-size: 0.9rem; opacity: 0.9; }
+
+    .back-btn {
+      display: inline-block;
+      margin-bottom: 15px;
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+
+    .grid-branches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .branch-card {
+      background: var(--card);
+      border: 2px solid #e5e7eb;
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 600;
+      color: var(--text);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+    }
+
+    .branch-card:hover, .branch-card:active {
+      border-color: var(--primary);
+      background-color: #eff6ff;
+      transform: translateY(-2px);
+    }
+
+    .branch-card span {
+      display: block;
+      font-size: 0.8rem;
+      color: #6b7280;
+      margin-top: 6px;
+      font-weight: normal;
+    }
+
+    .quiz-box {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      display: none;
+    }
+
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e5e7eb;
+      padding-bottom: 12px;
+      margin-bottom: 18px;
+      font-weight: bold;
+      color: var(--primary);
+    }
+
+    .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; line-height: 1.4; }
+
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+
+    .option-btn {
+      padding: 14px;
+      border: 2px solid #d1d5db;
+      border-radius: 8px;
+      background: white;
+      text-align: left;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .option-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8fafc; }
+    .option-btn.correct { border-color: var(--success); background: var(--success-bg); color: #065f46; font-weight: bold; }
+    .option-btn.wrong { border-color: var(--danger); background: var(--danger-bg); color: #991b1b; }
+    .option-btn:disabled { cursor: default; }
+
+    .feedback {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .controls {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-secondary { background: #e5e7eb; color: var(--text); }
+
+    .result-box {
+      text-align: center;
+      padding: 25px 15px;
+      display: none;
+    }
+
+    .score-circle {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: var(--primary);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      margin: 0 auto 15px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="index-0.html" class="back-btn">← Retour au menu principal</a>
+
+  <header>
+    <h1>Préparation Examen d'État - 4ème HP</h1>
+    <p>Institut NDAHURA • Auto-évaluation selon le Programme National (RDC)</p>
+  </header>
+
+  <!-- ÉCRAN 1 : SÉLECTION DES 11 BRANCHES -->
+  <div id="menu-branches" class="grid-branches"></div>
+
+  <!-- ÉCRAN 2 : ZONE DE QUIZ -->
+  <div id="quiz-container" class="quiz-box">
+    <div class="quiz-header">
+      <span id="branch-title">Branche</span>
+      <span id="question-counter">Question 1 / 50</span>
+    </div>
+
+    <div id="question-text" class="question-text"></div>
+    <div id="options-list" class="options-list"></div>
+    <div id="feedback-box" class="feedback"></div>
+
+    <div class="controls">
+      <button class="btn btn-secondary" onclick="backToMenu()">Changer de branche</button>
+      <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()" style="display:none;">Question suivante →</button>
+    </div>
+  </div>
+
+  <!-- ÉCRAN 3 : RÉSULTAT FINAL -->
+  <div id="result-container" class="quiz-box result-box">
+    <div class="score-circle" id="final-score">0/0</div>
+    <h2 id="result-title" style="margin-bottom: 10px;">Résultat</h2>
+    <p id="result-message" style="margin-bottom: 20px; color: #4b5563;"></p>
+    <button class="btn btn-primary" onclick="restartBranch()">Recommencer cette branche</button>
+    <button class="btn btn-secondary" onclick="backToMenu()">Toutes les branches</button>
+  </div>
+</div>
+
+<script>
+  // BASE DE DONNÉES DES QUESTIONS (Programme National RDC - 4ème HP)
+  // Pour atteindre 50 questions par branche, ajoutez simplement des objets { q, options, answer, explanation } dans chaque tableau.
+  const questionsDB = {
+    "Didactique de discipline": [
+      { q: "En didactique du français à l'école primaire en RDC, quelle est la première étape d'une leçon de lecture élémentaire ?", options: ["La lecture silencieuse", "L'observation et l'analyse de la phrase clé", "La copie au cahier", "La récitation"], answer: 1, explanation: "La méthode mixte/globale part de l'observation d'une situation et de la phrase clé avant l'analyse des sons." },
+      { q: "Quel matériel didactique est indispensable pour enseigner la numération au degré élémentaire ?", options: ["Le dictionnaire", "Les bâtonnets, capsules ou cailloux", "La carte géographique", "Le compas"], answer: 1, explanation: "Le calcul au degré élémentaire exige du matériel concret manipulable par l'enfant." },
+      { q: "En didactique des sciences d'éveil, quelle démarche privilégie le programme national congolais ?", options: ["La dictée magistrale", "L'observation directe et l'expérimentation", "La mémorisation sans explication", "La lecture seule du manuel"], answer: 1, explanation: "L'enseignement des sciences à l'école primaire repose sur l'observation du milieu et l'expérimentation." },
+      { q: "Dans une leçon de calcul au degré moyen, le procédé La Martinière sert principalement à :", options: ["Décorer la classe", "Contrôler rapidement les acquis de toute la classe sur ardoise", "Punir les élèves lents", "Enseigner le chant"], answer: 1, explanation: "Le procédé La Martinière permet un contrôle collectif immédiat grâce aux ardoises levées au signal." },
+      { q: "Quel est le but principal d'une leçon d'élocution à l'école primaire ?", options: ["Apprendre l'orthographe grammaticale", "Développer l'expression orale correcte et enrichir le vocabulaire", "Faire lire un roman", "Apprendre à écrire en cursive"], answer: 1, explanation: "L'élocution vise avant tout la maîtrise de la langue parlée et l'enrichissement lexical." }
+    ],
+    "Didactique générale": [
+      { q: "Quelle est la triade fondamentale du triangle didactique ?", options: ["Directeur - Inspecteur - Parent", "Savoir - Enseignant - Élève", "Tableau - Craie - Cahier", "Programme - Horaire - Bulletin"], answer: 1, explanation: "Le triangle didactique relie les trois pôles : le Savoir, l'Enseignant et l'Apprenant." },
+      { q: "Comment appelle-t-on le document officiel qui fixe les matières à enseigner par degré en RDC ?", options: ["Le journal de classe", "Le programme national", "Le cahier de préparation", "Le registre d'appel"], answer: 1, explanation: "Le programme national définit les objectifs et contenus officiels fixés par le ministère." },
+      { q: "L'étape de la leçon qui consiste à vérifier les prérequis des élèves s'appelle :", options: ["La synthèse", "La révision ou rappel", "L'application", "L'évaluation sommative"], answer: 1, explanation: "Le rappel permet de relier les nouvelles notions aux connaissances antérieures." },
+      { q: "Un objectif opérationnel bien formulé selon Mager doit comporter :", options: ["Uniquement le titre de la leçon", "Un comportement observable, les conditions et les critères de réussite", "La signature de l'inspecteur", "La durée de la récréation"], answer: 1, explanation: "Selon Mager, un objectif opérationnel précise l'action observable, les conditions et le seuil de performance." },
+      { q: "Quelle méthode pédagogique place l'élève au centre de ses propres apprentissages ?", options: ["La méthode dogmatique", "La méthode active", "La méthode expositive", "La méthode magistrale"], answer: 1, explanation: "La méthode active rend l'apprenant acteur de la construction de son savoir." }
+    ],
+    "Psychologie": [
+      { q: "Selon Jean Piaget, à quel stade du développement se situe l'enfant de 7 à 11 ans (école primaire) ?", options: ["Stade sensori-moteur", "Stade des opérations concrètes", "Stade des opérations formelles", "Stade préopératoire"], answer: 1, explanation: "Entre 7 et 11 ans, l'enfant maîtrise la logique appliquée aux objets concrets." },
+      { q: "Quel psychologue est célèbre pour ses expériences sur le réflexe conditionnel avec le chien ?", options: ["Sigmund Freud", "Ivan Pavlov", "B.F. Skinner", "Alfred Binet"], answer: 1, explanation: "Ivan Pavlov a découvert le conditionnement classique (répondant)." },
+{ q: "En psychologie de l'enfant, l'égocentrisme intellectuel désigne :", options: ["L'égoïsme matériel", "L'incapacité de se placer au point de vue d'autrui", "La vanité", "La timidité extrême"], answer: 1, explanation: "L'égocentrisme piagétien est la difficulté cognitive à concevoir une perspective différente de la sienne." },
+{ q: "Quel est l'objet d'étude de la psychologie moderne ?", options: ["Uniquement l'âme humaine", "Le comportement et les processus mentaux", "Les astres", "L'anatomie du cœur"], answer: 1, explanation: "La psychologie étudie scientifiquement les comportements observables et les processus cognitifs/affectifs." },
+{ q: "La mémoire qui retient une information pendant quelques secondes seulement est la mémoire :", options: ["À long terme", "À court terme (ou de travail)", "Procédurale", "Épisodique"], answer: 1, explanation: "La mémoire à court terme stocke temporairement les informations pendant le traitement immédiat." }
+],
+"Pédagogie générale": [
+{ q: "Qui est considéré comme l'auteur de l'ouvrage 'Émile ou De l'éducation' ?", options: ["John Dewey", "Jean-Jacques Rousseau", "Maria Montessori", "Ovide Decroly"], answer: 1, explanation: "Jean-Jacques Rousseau a publié 'Émile ou De l'éducation' en 1762." },
+{ q: "Quel pédagogue belge a créé la méthode des 'centres d'intérêt' et la globalisation ?", options: ["Célestin Freinet", "Ovide Decroly", "Johann Pestalozzi", "Édouard Claparède"], answer: 1, explanation: "Ovide Decroly a développé la pédagogie des centres d'intérêt adaptée aux besoins de l'enfant." },
+{ q: "L'éducation qui s'acquiert spontanément dans la famille et la rue sans programme établi est l'éducation :", options: ["Formelle", "Informelle", "Non formelle", "Spécialisée"], answer: 1, explanation: "L'éducation informelle résulte des interactions quotidiennes non structurées." },
+{ q: "Selon Maria Montessori, quel est le rôle principal de l'éducateur ?", options: ["Punir sévèrement", "Préparer un environnement adapté et guider l'autonomie de l'enfant", "Parler sans arrêt", "Imposer le même rythme à tous"], answer: 1, explanation: "La pédagogie Montessori repose sur l'auto-éducation dans un environnement préparé." },
+{ q: "Quelle est la finalité suprême de l'éducation nationale en RDC selon la loi-cadre ?", options: ["Former uniquement des sportifs", "Former un citoyen harmonieux, responsable et utile à la société", "Supprimer les examens", "Favoriser l'exode rural"], answer: 1, explanation: "La loi-cadre vise la formation intégrale de l'homme congolais au service du développement." }
+],
+"Mathématiques": [
+{ q: "Quelle est la dérivée de la fonction f(x) = 3x² + 5x - 2 ?", options: ["6x + 5", "3x + 5", "6x² + 5", "6x - 2"], answer: 0, explanation: "La dérivée de x² est 2x, donc 3(2x) + 5(1) - 0 = 6x + 5." },
+{ q: "Dans un triangle rectangle, le carré de l'hypoténuse est égal à :", options: ["La différence des carrés des deux autres côtés", "La somme des carrés des deux autres côtés", "La somme des deux autres côtés", "Le produit des deux autres côtés"], answer: 1, explanation: "C'est le théorème de Pythagore : a² = b² + c²." },
+{ q: "Quelle est la solution de l'équation exponentielle 2^x = 16 ?", options: ["x = 2", "x = 4", "x = 8", "x = 3"], answer: 1, explanation: "2 × 2 × 2 × 2 = 16, donc 2^4 = 16, d'où x = 4." },
+{ q: "Que vaut ln(1) en logarithme népérien ?", options: ["1", "0", "e", "-1"], answer: 1, explanation: "Par définition, ln(1) = 0 car e^0 = 1." },
+{ q: "Si la probabilité d'un événement A est P(A) = 0,35, quelle est la probabilité de son événement contraire ?", options: ["0,35", "0,65", "1,35", "0,50"], answer: 1, explanation: "P(non A) = 1 - P(A) = 1 - 0,35 = 0,65." }
+],
+"Physique": [
+{ q: "Quelle est l'unité de la force dans le Système International (SI) ?", options: ["Le Joule (J)", "Le Newton (N)", "Le Watt (W)", "Le Pascal (Pa)"], answer: 1, explanation: "La force s'exprime en Newtons (N), en hommage à Isaac Newton." },
+{ q: "La loi d'Ohm aux bornes d'un conducteur ohmique s'écrit :", options: ["U = R / I", "U = R × I", "I = U × R", "R = U × I"], answer: 1, explanation: "La tension U (en Volts) est égale au produit de la résistance R (en Ohms) par l'intensité I (en Ampères)." },
+{ q: "Quelle est la vitesse approximative de la lumière dans le vide ?", options: ["300 000 m/s", "300 000 km/s", "340 m/s", "150 000 km/s"], answer: 1, explanation: "La célérité de la lumière dans le vide est c ≈ 3 × 10^8 m/s, soit 300 000 km/s." },
+{ q: "Le passage direct d'un corps de l'état solide à l'état gazeux s'appelle :", options: ["La fusion", "La sublimation", "La condensation", "La solidification"], answer: 1, explanation: "La sublimation est le changement d'état direct du solide au gaz sans passer par l'état liquide." },
+{ q: "Quel instrument mesure l'intensité du courant électrique dans un circuit ?", options: ["Le voltmètre", "L'ampèremètre", "L'ohmmètre", "Le baromètre"], answer: 1, explanation: "L'ampèremètre se branche en série pour mesurer l'intensité en ampères." }
+],
+"Biologie": [
+{ q: "Quel organite cellulaire est responsable de la respiration cellulaire et de la production d'énergie (ATP) ?", options: ["Le ribosome", "La mitochondrie", "Le chloroplaste", "La vacuole"], answer: 1, explanation: "La mitochondrie est la centrale énergétique de la cellule eucaryote." },
+{ q: "Combien de chromosomes possède une cellule somatique humaine normale ?", options: ["23 chromosomes", "46 chromosomes", "44 chromosomes", "48 chromosomes"], answer: 1, explanation: "L'espèce humaine possède 23 paires de chromosomes, soit 46 chromosomes au total." },
+{ q: "Quelle molécule porte l'information génétique chez les êtres vivants ?", options: ["L'amidon", "L'ADN (Acide Désoxyribonucléique)", "L'hémoglobine", "Le glycogène"], answer: 1, explanation: "L'ADN contient le code génétique héréditaire." },
+{ q: "Lors de la photosynthèse, quel gaz la plante verte absorbe-t-elle à la lumière ?", options: ["Le dioxygène (O2)", "Le dioxyde de carbone (CO2)", "Le diazote (N2)", "Le méthane (CH4)"], answer: 1, explanation: "La plante absorbe le CO2 et rejette du dioxygène (O2) grâce à la chlorophylle." },
+{ q: "Quel groupe sanguin est qualifié de 'donneur universel' (en système ABO standard) ?", options: ["Le groupe AB", "Le groupe O", "Le groupe A", "Le groupe B"], answer: 1, explanation: "Les globules rouges du groupe O ne portent ni antigène A ni antigène B." }
+],
+"ECM": [
+{ q: "À quelle date la République Démocratique du Congo a-t-elle accédé à l'indépendance ?", options: ["17 mai 1997", "30 juin 1960", "18 février 2006", "24 novembre 1965"], answer: 1, explanation: "La RDC a proclamé son indépendance le 30 juin 1960." },
+{ q: "Quelle est la devise officielle de la République Démocratique du Congo ?", options: ["Unité - Travail - Progrès", "Justice - Paix - Travail", "Liberté - Égalité - Fraternité", "Paix - Liberté - Justice"], answer: 1, explanation: "La Constitution de 2006 fixe la devise : Justice - Paix - Travail." },
+{ q: "Combien d'étoiles figurent sur le drapeau actuel de la RDC ?", options: ["Six étoiles", "Une étoile jaune dans le coin supérieur gauche", "Douze étoiles", "Trois étoiles"], answer: 1, explanation: "Le drapeau bleu ciel arbore une étoile jaune à cinq branches en haut à gauche et une bande rouge bordée de jaune." },
+{ q: "Quel organe exerce le pouvoir législatif en RDC ?", options: ["Le Gouvernement", "Le Parlement (Assemblée nationale et Sénat)", "La Cour constitutionnelle", "La CENI"], answer: 1, explanation: "Le pouvoir législatif est exercé par le Parlement composé de deux chambres." },
+{ q: "La démocratie se définit classiquement comme :", options: ["Le pouvoir d'un seul homme", "Le gouvernement du peuple, par le peuple et pour le peuple", "Le pouvoir des militaires", "L'absence totale de lois"], answer: 1, explanation: "Cette définition célèbre est d'Abraham Lincoln." }
+],
+"Géographie": [
+{ q: "Quelle est la superficie approximative de la République Démocratique du Congo ?", options: ["1 245 000 km²", "2 345 409 km²", "3 500 000 km²", "923 768 km²"], answer: 1, explanation: "La RDC couvre 2 345 409 km², ce qui en fait le 2ème plus grand pays d'Afrique." },
+{ q: "Quel est le plus grand lac situé à l'est de la RDC (frontière avec la Tanzanie) ?", options: ["Le lac Édouard", "Le lac Tanganyika", "Le lac Kivu", "Le lac Mai-Ndombe"], answer: 1, explanation: "Le lac Tanganyika est le plus long lac d'eau douce du monde et le plus profond d'Afrique." },
+{ q: "Dans quelle province de la RDC se trouve le parc national des Virunga ?", options: ["Le Kongo-Central", "Le Nord-Kivu", "Le Haut-Katanga", "L'Équateur"], answer: 1, explanation: "Le parc national des Virunga est situé principalement au Nord-Kivu." },
+{ q: "Quel minerai stratégique rend la région du Grand Katanga mondialement célèbre ?", options: ["Le diamant uniquement", "Le cuivre et le cobalt", "Le pétrole", "L'uranium uniquement"], answer: 1, explanation: "Le Katanga possède d'immenses réserves mondiales de cuivre et de cobalt." },
+{ q: "Quel fleuve traverse la RDC d'est en ouest jusqu'à l'océan Atlantique ?", options: ["Le Nil", "Le fleuve Congo", "Le Zambèze", "Le Niger"], answer: 1, explanation: "Le fleuve Congo (4 700 km) est le deuxième fleuve du monde par son débit." }
+],
+"Histoire": [
+{ q: "Qui fut le premier Premier ministre de la RDC indépendante en 1960 ?", options: ["Joseph Kasa-Vubu", "Patrice Emery Lumumba", "Moïse Tshombe", "Cyrille Adoula"], answer: 1, explanation: "Patrice Lumumba fut le premier Premier ministre et Joseph Kasa-Vubu le premier Président." },
+{ q: "Quelle conférence internationale (1884-1885) a reconnu l'État Indépendant du Congo (EIC) à Léopold II ?", options: ["La conférence de Bandoung", "La conférence de Berlin", "La conférence de Yalta", "La conférence de Brazzaville"], answer: 1, explanation: "L'Acte général de Berlin de février 1885 a entériné le partage de l'Afrique et l'EIC." },
+{ q: "Quel roi a fondé l'ancien Royaume Kongo au XIVe siècle ?", options: ["M'siri", "Nimi a Lukeni (Ntinu Wene)", "Shaka Zulu", "Mansa Moussa"], answer: 1, explanation: "Nimi a Lukeni est le fondateur historique du Royaume Kongo dont la capitale était Mbanza-Kongo." },
+{ q: "En quelle année le Congo belge est-il né après l'annexion de l'EIC par la Belgique ?", options: ["1885", "1908", "1945", "1960"], answer: 1, explanation: "La Belgique a repris l'État Indépendant du Congo à Léopold II en 1908." },
+{ q: "Quel événement historique majeur a marqué le début de la Seconde Guerre mondiale en 1939 ?", options: ["La chute du mur de Berlin", "L'invasion de la Pologne par l'Allemagne nazie", "La révolution russe", "La crise de Cuba"], answer: 1, explanation: "Le 1er septembre 1939, l'invasion de la Pologne déclenche le conflit mondial." }
+],
+"Philosophie": [
+{ q: "Quel philosophe grec est l'auteur de la célèbre maxime 'Connais-toi toi-même' ?", options: ["Aristote", "Socrate", "Épicure", "Héraclite"], answer: 1, explanation: "Socrate a fait de cette inscription du temple de Delphes le cœur de sa philosophie." },
+{ q: "Que signifie étymologiquement le mot 'Philosophie' ?", options: ["Science des nombres", "Amour de la sagesse", "Art de gouverner", "Étude des astres"], answer: 1, explanation: "Du grec 'philein' (aimer) et 'sophia' (sagesse)." },
+{ q: "Quel philosophe français a écrit 'Je pense, donc je suis' (Cogito ergo sum) ?", options: ["Jean-Paul Sartre", "René Descartes", "Blaise Pascal", "Auguste Comte"], answer: 1, explanation: "René Descartes formule le Cogito dans le 'Discours de la méthode' (1637)." },
+{ q: "Quelle branche de la philosophie étudie les règles du raisonnement valide ?", options: ["L'esthétique", "La logique", "La métaphysique", "L'éthique"], answer: 1, explanation: "La logique détermine les conditions formelles de la vérité et de la validité du raisonnement." },
+{ q: "Selon Aristote, l'homme est par nature un :", options: ["Loup pour l'homme", "Animal politique (zoon politikon)", "Roseau pensant", "Être solitaire"], answer: 1, explanation: "Pour Aristote, l'être humain est fait pour vivre dans la cité organisée (polis)." }
+]
+};
+let currentBranch = "";
+let currentQuestions = [];
+let currentIndex = 0;
+let score = 0;
+const menuDiv = document.getElementById("menu-branches");
+const quizDiv = document.getElementById("quiz-container");
+const resultDiv = document.getElementById("result-container");
+// Afficher les 11 cartes de branches
+function initMenu() {
+menuDiv.innerHTML = "";
+Object.keys(questionsDB).forEach(branch => {
+const card = document.createElement("div");
+card.className = "branch-card";
+card.innerHTML = ${branch} <span>${questionsDB[branch].length} questions disponibles</span>;
+card.onclick = () => startBranch(branch);
+menuDiv.appendChild(card);
+});
+}
+function startBranch(branch) {
+currentBranch = branch;
+currentQuestions = questionsDB[branch];
+currentIndex = 0;
+score = 0;
+menuDiv.style.display = "none";
+resultDiv.style.display = "none";
+quizDiv.style.display = "block";
+document.getElementById("branch-title").textContent = branch;
+loadQuestion();
+}
+function loadQuestion() {
+const qData = currentQuestions[currentIndex];
+document.getElementById("question-counter").textContent = Question ${currentIndex + 1} / ${currentQuestions.length};
+document.getElementById("question-text").textContent = qData.q;
+const optionsList = document.getElementById("options-list");
+optionsList.innerHTML = "";
+const feedbackBox = document.getElementById("feedback-box");
+feedbackBox.style.display = "none";
+document.getElementById("next-btn").style.display = "none";
+qData.options.forEach((opt, idx) => {
+const btn = document.createElement("button");
+btn.className = "option-btn";
+btn.textContent = ${String.fromCharCode(65 + idx)}. ${opt};
+btn.onclick = () => checkAnswer(idx, btn);
+optionsList.appendChild(btn);
+});
+}
+function checkAnswer(selectedIndex, selectedBtn) {
+const qData = currentQuestions[currentIndex];
+const allButtons = document.querySelectorAll(".option-btn");
+const feedbackBox = document.getElementById("feedback-box");
+allButtons.forEach(btn => btn.disabled = true);
+if (selectedIndex === qData.answer) {
+selectedBtn.classList.add("correct");
+score++;
+feedbackBox.style.backgroundColor = "#d1fae5";
+feedbackBox.style.color = "#065f46";
+feedbackBox.innerHTML = ✅ <strong>Bonne réponse !</strong> ${qData.explanation};
+} else {
+selectedBtn.classList.add("wrong");
+allButtons[qData.answer].classList.add("correct");
+feedbackBox.style.backgroundColor = "#fee2e2";
+feedbackBox.style.color = "#991b1b";
+feedbackBox.innerHTML = ❌ <strong>Mauvaise réponse.</strong> La bonne réponse était : <em>${qData.options[qData.answer]}</em>.<br>${qData.explanation};
+}
+feedbackBox.style.display = "block";
+document.getElementById("next-btn").style.display = "inline-block";
+}
+function nextQuestion() {
+currentIndex++;
+if (currentIndex < currentQuestions.length) {
+loadQuestion();
+} else {
+showResults();
+}
+}
+function showResults() {
+quizDiv.style.display = "none";
+resultDiv.style.display = "block";
+const total = currentQuestions.length;
+const percent = Math.round((score / total) * 100);
+document.getElementById("final-score").textContent = ${score}/${total};
+document.getElementById("result-title").textContent = percent >= 50 ? "Félicitations !" : "Continuez vos révisions !";
+document.getElementById("result-message").textContent = Vous avez obtenu ${percent}% de bonnes réponses en ${currentBranch}.;
+}
+function restartBranch() {
+startBranch(currentBranch);
+}
+function backToMenu() {
+quizDiv.style.display = "none";
+resultDiv.style.display = "none";
+menuDiv.style.display = "grid";
+}
+initMenu();
+</script>
+</body>
+
