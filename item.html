@@ -1,218 +1,136 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quiz Examen d'État - 4ème HP (RDC)</title>
-  <style>
-    :root {
-      --primary: #1a56db;
-      --primary-dark: #1e429f;
-      --bg: #f3f4f6;
-      --card: #ffffff;
-      --text: #1f2937;
-      --success: #059669;
-      --success-bg: #d1fae5;
-      --danger: #dc2626;
-      --danger-bg: #fee2e2;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-    body { background-color: var(--bg); color: var(--text); padding: 15px; }
-    .container { max-width: 750px; margin: 0 auto; }
-
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: white;
-      padding: 20px;
-      border-radius: 12px;
-      text-align: center;
-      margin-bottom: 20px;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-    }
-
-    header h1 { font-size: 1.4rem; margin-bottom: 5px; }
-    header p { font-size: 0.9rem; opacity: 0.9; }
-
-    .back-btn {
-      display: inline-block;
-      margin-bottom: 15px;
-      color: var(--primary);
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 0.95rem;
-    }
-
-    .grid-branches {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 12px;
-    }
-
-    .branch-card {
-      background: var(--card);
-      border: 2px solid #e5e7eb;
-      border-radius: 10px;
-      padding: 16px;
-      text-align: center;
-      cursor: pointer;
-      transition: all 0.2s;
-      font-weight: 600;
-      color: var(--text);
-      box-shadow: 0 2px 4px rgba(0,0,0,0.04);
-    }
-
-    .branch-card:hover, .branch-card:active {
-      border-color: var(--primary);
-      background-color: #eff6ff;
-      transform: translateY(-2px);
-    }
-
-    .branch-card span {
-      display: block;
-      font-size: 0.8rem;
-      color: #6b7280;
-      margin-top: 6px;
-      font-weight: normal;
-    }
-
-    .quiz-box {
-      background: var(--card);
-      padding: 20px;
-      border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
-      display: none;
-    }
-
-    .quiz-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid #e5e7eb;
-      padding-bottom: 12px;
-      margin-bottom: 18px;
-      font-weight: bold;
-      color: var(--primary);
-    }
-
-    .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 16px; line-height: 1.4; }
-    .options-list { display: flex; flex-direction: column; gap: 10px; }
-
-    .option-btn {
-      padding: 14px;
-      border: 2px solid #d1d5db;
-      border-radius: 8px;
-      background: white;
-      text-align: left;
-      font-size: 0.98rem;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .option-btn:hover:not(:disabled) { border-color: var(--primary); background: #f8fafc; }
-    .option-btn.correct { border-color: var(--success); background: var(--success-bg); color: #065f46; font-weight: bold; }
-    .option-btn.wrong { border-color: var(--danger); background: var(--danger-bg); color: #991b1b; }
-    .option-btn:disabled { cursor: default; }
-
-    .feedback {
-      margin-top: 15px;
-      padding: 12px;
-      border-radius: 8px;
-      font-size: 0.92rem;
-      display: none;
-    }
-
-    .controls {
-      margin-top: 20px;
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .btn {
-      padding: 12px 20px;
-      border: none;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-      font-size: 0.95rem;
-    }
-
-    .btn-primary { background: var(--primary); color: white; }
-    .btn-secondary { background: #e5e7eb; color: var(--text); }
-
-    .result-box { text-align: center; padding: 25px 15px; display: none; }
-
-    .score-circle {
-      width: 110px;
-      height: 110px;
-      border-radius: 50%;
-      background: var(--primary);
-      color: white;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.5rem;
-      font-weight: bold;
-      margin: 0 auto 15px;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Quiz – Programme national RDC</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1b2030;--mut:#667;--ac:#0a66c2;--ok:#1a8f4c;--ko:#c62828;--bd:#d9dde8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12151d;--card:#1b2030;--tx:#eef0f6;--mut:#9aa3b8;--ac:#6aa9ff;--ok:#4cd08a;--ko:#ff7b7b;--bd:#323a50}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,sans-serif;line-height:1.5}
+main{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:.2em 0}
+p.sub{color:var(--mut);margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+button{font:inherit;cursor:pointer}
+.branch{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;text-align:left;color:var(--tx)}
+.branch:hover{border-color:var(--ac)}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:14px;margin:12px 0}
+.q h3{margin:0 0 8px;font-size:1rem}
+.opt{display:block;width:100%;text-align:left;background:transparent;color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:9px 12px;margin:6px 0}
+.opt:hover:not(:disabled){border-color:var(--ac)}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.opt.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 18%,transparent)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.back{background:none;border:1px solid var(--bd);color:var(--tx);border-radius:8px;padding:6px 12px}
+.res{background:var(--card);border:2px solid var(--ac);border-radius:10px;padding:16px;text-align:center;margin:16px 0}
+.go{background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 18px;margin:4px}
+</style>
 </head>
 <body>
-
-<div class="container">
-  <a href="index-0.html" class="back-btn">← Retour au menu principal</a>
-
-  <header>
-    <h1>Préparation Examen d'État - 4ème HP</h1>
-    <p>Institut NDAHURA • Auto-évaluation selon le Programme National (RDC)</p>
-  </header>
-
-  <div id="menu-branches" class="grid-branches"></div>
-
-  <div id="quiz-container" class="quiz-box">
-    <div class="quiz-header">
-      <span id="branch-title">Branche</span>
-      <span id="question-counter">Question 1 / 5</span>
-    </div>
-
-    <div id="question-text" class="question-text"></div>
-    <div id="options-list" class="options-list"></div>
-    <div id="feedback-box" class="feedback"></div>
-
-    <div class="controls">
-      <button class="btn btn-secondary" onclick="backToMenu()">Changer de branche</button>
-      <button id="next-btn" class="btn btn-primary" onclick="nextQuestion()" style="display:none;">Question suivante →</button>
-    </div>
-  </div>
-
-  <div id="result-container" class="quiz-box result-box">
-    <div class="score-circle" id="final-score">0/0</div>
-    <h2 id="result-title" style="margin-bottom: 10px;">Résultat</h2>
-    <p id="result-message" style="margin-bottom: 20px; color: #4b5563;"></p>
-    <button class="btn btn-primary" onclick="restartBranch()">Recommencer cette branche</button>
-    <button class="btn btn-secondary" onclick="backToMenu()">Toutes les branches</button>
-  </div>
-</div>
-
+<main id="app"></main>
 <script>
-  const questionsDB = {
-    "Didactique de discipline": [
-      { q: "En didactique du français à l'école primaire en RDC, quelle est la première étape d'une leçon de lecture élémentaire ?", options: ["La lecture silencieuse", "L'observation et l'analyse de la phrase clé", "La copie au cahier", "La récitation"], answer: 1, explanation: "La méthode mixte/globale part de l'observation d'une situation et de la phrase clé avant l'analyse des sons." },
-      { q: "Quel matériel didactique est indispensable pour enseigner la numération au degré élémentaire ?", options: ["Le dictionnaire", "Les bâtonnets, capsules ou cailloux", "La carte géographique", "Le compas"], answer: 1, explanation: "Le calcul au degré élémentaire exige du matériel concret manipulable par l'enfant." },
-      { q: "En didactique des sciences d'éveil, quelle démarche privilégie le programme national congolais ?", options: ["La dictée magistrale", "L'observation directe et l'expérimentation", "La mémorisation sans explication", "La lecture seule du manuel"], answer: 1, explanation: "L'enseignement des sciences à l'école primaire repose sur l'observation du milieu et l'expérimentation." },
-      { q: "Dans une leçon de calcul au degré moyen, le procédé La Martinière sert principalement à :", options: ["Décorer la classe", "Contrôler rapidement les acquis de toute la classe sur ardoise", "Punir les élèves lents", "Enseigner le chant"], answer: 1, explanation: "Le procédé La Martinière permet un contrôle collectif immédiat grâce aux ardoises levées au signal." },
-      { q: "Quel est le but principal d'une leçon d'élocution à l'école primaire ?", options: ["Apprendre l'orthographe grammaticale", "Développer l'expression orale correcte et enrichir le vocabulaire", "Faire lire un roman", "Apprendre à écrire en cursive"], answer: 1, explanation: "L'élocution vise avant tout la maîtrise de la langue parlée et l'enrichissement lexical." }
-    ],
-    "Didactique générale": [
-      { q: "Quelle est la triade fondamentale du triangle didactique ?", options: ["Directeur - Inspecteur - Parent", "Savoir - Enseignant - Élève", "Tableau - Craie - Cahier", "Programme - Horaire - Bulletin"], answer: 1, explanation: "Le triangle didactique relie les trois pôles : le Savoir, l'Enseignant et l'Apprenant." },
-      { q: "Comment appelle-t-on le document officiel qui fixe les matières à enseigner par degré en RDC ?", options: ["Le journal de classe", "Le programme national", "Le cahier de préparation", "Le registre d'appel"], answer: 1, explanation: "Le programme national définit les objectifs et contenus officiels fixés par le ministère." },
-      { q: "L'étape de la leçon qui consiste à vérifier les prérequis des élèves s'appelle :", options: ["La synthèse", "La révision ou rappel", "L'application", "L'évaluation sommative"], answer: 1, explanation: "Le rappel permet de relier les nouvelles notions aux connaissances antérieures." },
-      { q: "Un objectif opérationnel bien formulé selon Mager doit comporter :", options: ["Uniquement le titre de la leçon", "Un comportement observable, les conditions et les critères de réussite", "La signature de l'inspecteur", "La durée de la récréation"], answer: 1, explanation: "Selon Mager, un objectif opérationnel précise l'action observable, les conditions et le seuil de performance." },
-      { q: "Quelle méthode pédagogique place l'élève au centre de ses propres apprentissages ?", options: ["La méthode dogmatique", "La méthode active", "La méthode expositive", "La méthode magistrale"], answer: 1, explanation: "La méthode active rend l'apprenant acteur de la construction de son savoir." }
-    ],
-    "Psychologie": [
-      { q: "Selon Jean Piaget, à quel stade du développement se situe l'enfant de 7 à 11 ans (école primaire) ?", options: ["Stade sensori-moteur", "Stade des opérations concrètes", "Stade des opérations formelles", "Stade préopératoire"], answer: 1, explanation: "Entre 7 et 11 ans, l'enfant maîtrise la logique appliquée aux objets concrets." },
-      { q: "Quel psychologue est célèbre pour ses expériences sur le réflexe conditionnel avec le chien ?", options: ["Sigmund Freud", "Ivan Pavlov", "B.F. Skinner", "Alfred Binet"], answer: 1, explanation: "Ivan Pavlov a découvert le conditionnement classique (répondant)." },
-      </script>
+// Format : [question, [options], indice de la bonne réponse]
+// Pour ajouter des questions, ajoutez simplement des lignes dans la branche voulue.
+const DATA={
+"Didactique de discipline":[
+["Qui a théorisé la « transposition didactique » ?",["Piaget","Chevallard","Bloom","Skinner"],1],
+["Un objectif opérationnel doit être formulé en termes de :",["Intention de l'enseignant","Comportement observable de l'élève","Contenu du manuel","Durée de la leçon"],1],
+["L'évaluation formative a lieu :",["Uniquement en fin d'année","Avant toute leçon","Pendant l'apprentissage pour réguler","Après le diplôme"],2],
+["Dans la taxonomie de Bloom (domaine cognitif), le niveau le plus simple est :",["Connaissance","Analyse","Synthèse","Évaluation"],0]],
+"Didactique générale":[
+["Les trois pôles du triangle didactique sont :",["Directeur, enseignant, parent","Enseignant, élève, savoir","Classe, école, programme","Objectif, méthode, évaluation"],1],
+["Une compétence est :",["Une simple mémorisation","Un savoir-agir mobilisant des ressources","Une note","Un horaire"],1],
+["Le document de préparation d'une leçon s'appelle :",["Le bulletin","La fiche de leçon","Le registre","Le palmarès"],1],
+["Une méthode active place l'élève :",["En position passive","En spectateur","Au centre de la construction du savoir","Hors de la classe"],2]],
+"Psychologie":[
+["Le père de la psychanalyse est :",["Pavlov","Freud","Piaget","Watson"],1],
+["Les stades du développement cognitif ont été décrits par :",["Piaget","Freud","Rogers","Binet"],0],
+["Le conditionnement classique est associé à :",["Skinner","Vygotski","Pavlov","Bandura"],2],
+["La « zone proximale de développement » est un concept de :",["Vygotski","Piaget","Pavlov","Maslow"],0]],
+"Pédagogie générale":[
+["Qui est l'auteur de « Émile ou De l'éducation » ?",["Rousseau","Comenius","Pestalozzi","Freinet"],0],
+["Maria Montessori est connue pour une pédagogie fondée sur :",["La punition","L'autonomie et le matériel sensoriel","Le cours magistral","La récitation"],1],
+["L'évaluation diagnostique se fait :",["En fin de cycle","Au début, pour connaître les acquis","Jamais","Après l'examen d'État"],1],
+["La pédagogie par objectifs consiste à :",["Éviter de planifier","Définir clairement les résultats à atteindre","Supprimer l'évaluation","Copier le manuel"],1]],
+"Mathématiques":[
+["Résoudre : 2x + 6 = 14",["x = 3","x = 4","x = 5","x = 10"],1],
+["La dérivée de f(x) = x² est :",["x","2x","x³","2"],1],
+["La somme des angles d'un triangle vaut :",["90°","360°","180°","270°"],2],
+["√144 = ?",["10","11","14","12"],3]],
+"Physique":[
+["L'unité de force dans le SI est :",["Joule","Newton","Watt","Pascal"],1],
+["La loi d'Ohm s'écrit :",["U = R × I","P = m × g","E = m × c","F = m × a"],0],
+["La vitesse de la lumière dans le vide est d'environ :",["3 × 10⁸ m/s","3 × 10⁶ m/s","340 m/s","3 × 10³ km/s"],0],
+["L'unité de puissance est :",["Volt","Ampère","Watt","Ohm"],2]],
+"Biologie":[
+["L'organite où se déroule la photosynthèse est :",["Mitochondrie","Noyau","Chloroplaste","Ribosome"],2],
+["Le nombre de chromosomes de l'espèce humaine est :",["23","44","48","46"],3],
+["Les globules rouges transportent principalement :",["L'oxygène","Les anticorps","Les hormones","Les vitamines"],0],
+["Le paludisme est transmis par :",["La mouche tsé-tsé","L'anophèle femelle","Le moustique mâle","La puce"],1]],
+"ECM":[
+["La capitale de la RDC est :",["Lubumbashi","Goma","Kinshasa","Kisangani"],2],
+["La RDC a accédé à l'indépendance le :",["30 juin 1960","1er janvier 1960","24 novembre 1965","17 mai 1997"],0],
+["La devise de la RDC est :",["Union – Travail – Progrès","Justice – Paix – Travail","Liberté – Égalité – Fraternité","Dieu – Patrie – Liberté"],1],
+["Le drapeau actuel de la RDC est de couleur de fond :",["Vert","Rouge","Jaune","Bleu ciel"],3]],
+"Géographie":[
+["Le plus long fleuve de la RDC est :",["Le fleuve Congo","Le Kasaï","L'Ubangi","Le Lualaba"],0],
+["La RDC compte actuellement :",["11 provinces","26 provinces","21 provinces","30 provinces"],1],
+["Le point culminant de la RDC (monts Rwenzori) est le :",["Nyiragongo","Kilimandjaro","Pic Margherita","Mont Kenya"],2],
+["La ville de Goma est située au bord du lac :",["Tanganyika","Moero","Albert","Kivu"],3]],
+"Histoire":[
+["La Conférence de Berlin s'est tenue en :",["1884-1885","1960","1908","1914"],0],
+["Le premier Premier ministre du Congo indépendant est :",["Mobutu","Kasa-Vubu","Patrice Lumumba","Tshombe"],2],
+["Le pays a été nommé « Zaïre » en :",["1960","1971","1997","1908"],1],
+["L'État indépendant du Congo était la propriété personnelle de :",["Léopold II","Albert Ier","Napoléon III","Baudouin"],0]],
+"Philosophie":[
+["« Je pense, donc je suis » est de :",["Platon","Kant","Descartes","Hegel"],2],
+["La méthode de Socrate s'appelle :",["La dialectique marxiste","La maïeutique","Le doute méthodique","L'épochè"],1],
+["L'allégorie de la caverne est de :",["Aristote","Platon","Sartre","Nietzsche"],1],
+["La logique est l'étude :",["Des émotions","Des sociétés","Du raisonnement correct","De la nature"],2]]
+};
+const app=document.getElementById('app');
+function home(){
+  app.innerHTML='<h1>Quiz – Programme national RDC</h1><p class="sub">Choisissez une branche. La correction est automatique à chaque réponse.</p><div class="grid"></div>';
+  const g=app.querySelector('.grid');
+  Object.keys(DATA).forEach(b=>{
+    const el=document.createElement('button');el.className='branch';
+    el.innerHTML='<strong>'+b+'</strong><br><small>'+DATA[b].length+' questions</small>';
+    el.onclick=()=>quiz(b);g.appendChild(el);
+  });
+}
+function quiz(b){
+  const qs=DATA[b];let score=0,done=0;
+  app.innerHTML='<div class="bar"><button class="back">← Branches</button><strong id="sc"></strong></div><h1>'+b+'</h1><div id="qs"></div>';
+  app.querySelector('.back').onclick=home;
+  const sc=app.querySelector('#sc'),box=app.querySelector('#qs');
+  const upd=()=>sc.textContent='Score : '+score+' / '+done+' ('+qs.length+' questions)';
+  upd();
+  qs.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='q';
+    d.innerHTML='<h3>'+(i+1)+'. '+q[0]+'</h3>';
+    const btns=q[1].map((t,j)=>{
+      const o=document.createElement('button');o.className='opt';o.textContent=t;
+      o.onclick=()=>{
+        btns.forEach((x,k)=>{x.disabled=true;if(k===q[2])x.classList.add('ok')});
+        if(j===q[2])score++;else o.classList.add('ko');
+        done++;upd();
+        if(done===qs.length)end();
+      };
+      d.appendChild(o);return o;
+    });
+    box.appendChild(d);
+  });
+  function end(){
+    const r=document.createElement('div');r.className='res';
+    r.innerHTML='<h2>Résultat : '+score+' / '+qs.length+' ('+Math.round(100*score/qs.length)+' %)</h2>';
+    const a=document.createElement('button');a.className='go';a.textContent='Recommencer';a.onclick=()=>quiz(b);
+    const c=document.createElement('button');c.className='go';c.textContent='Autre branche';c.onclick=home;
+    r.append(a,c);box.appendChild(r);r.scrollIntoView({behavior:'smooth'});
+  }
+}
+home();
+</script>
 </body>
+</html>
